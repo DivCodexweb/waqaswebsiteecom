@@ -30,7 +30,7 @@ export default function ProductDetailPage() {
       try {
         setLoading(true);
         const [prodRes, attrRes] = await Promise.all([
-          fetch("/api/admin/products"),
+          fetch("/api/products"),
           fetch("/api/admin/attributes")
         ]);
 

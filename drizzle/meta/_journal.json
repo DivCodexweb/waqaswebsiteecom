@@ -78,6 +78,20 @@
       "when": 1794503305915,
       "tag": "0010_tricky_tyrannus",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795866780491,
+      "tag": "0011_tough_supernaut",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795867660652,
+      "tag": "0012_military_frank_castle",
+      "breakpoints": true
     }
   ]
 }

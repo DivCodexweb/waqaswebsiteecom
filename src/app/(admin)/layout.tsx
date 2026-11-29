@@ -31,7 +31,11 @@ export default function AdminLayout({
           <div className="mb-6 border-b border-slate-800 pb-4 sticky top-0 bg-slate-900 z-10 flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-800 border border-slate-700 flex items-center justify-center">
               {/* Yahan aap apna logo image laga sakte hain, abhi placeholder 'A' hai */}
-              <span className="text-white font-bold text-lg">A</span>
+              <img
+                src="images/logo/logo.png" // Replace with your logo path
+                alt="Logo"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <h2 className="text-lg font-bold tracking-wide text-black">Admin Panel</h2>
@@ -74,6 +78,14 @@ export default function AdminLayout({
                     }`}
                   >
                     Add Products
+                  </Link>
+                  <Link
+                    href="/admin/stock"
+                    className={`px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      pathname === "/admin/stock" ? "text-blue-400 bg-slate-800/50" : "text-slate-400 hover:text-red hover:bg-slate-800/30"
+                    }`}
+                  >
+                    Update stock
                   </Link>
                  
                  
@@ -170,6 +182,79 @@ export default function AdminLayout({
                 </div>
               )}
             </div>
+             <div className="flex flex-col">
+              <button
+                onClick={() => toggleDropdown("orders")}
+                className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-red transition-colors w-full text-left"
+              >
+                <span className="flex items-center gap-2">⟱ Orders</span>
+                <span className={`transform transition-transform duration-200 ${openDropdown === "orders" ? "rotate-180" : ""}`}>
+                  ▼
+                </span>
+              </button>
+
+              {openDropdown === "orders" && (
+                <div className="flex flex-col pl-6 mt-1 space-y-1 border-l border-slate-800 ml-4">
+                  <Link
+                    href="/admin/orders"
+                    className={`px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      pathname === "/admin/orders" ? "text-blue-400 bg-slate-800/50" : "text-slate-400 hover:text-red hover:bg-slate-800/30"
+                    }`}
+                  >
+                    Orders List
+                  </Link>
+                </div>
+              )}
+            </div>
+               <div className="flex flex-col">
+              <button
+                onClick={() => toggleDropdown("hunttome")}
+                className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-red transition-colors w-full text-left"
+              >
+                <span className="flex items-center gap-2">💎 Hunttome</span>
+                <span className={`transform transition-transform duration-200 ${openDropdown === "hunttome" ? "rotate-180" : ""}`}>
+                  ▼
+                </span>
+              </button>
+
+              {openDropdown === "hunttome" && (
+                <div className="flex flex-col pl-6 mt-1 space-y-1 border-l border-slate-800 ml-4">
+                  <Link
+                    href="/admin/hunttome"
+                    className={`px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      pathname === "/admin/hunttome" ? "text-blue-400 bg-slate-800/50" : "text-slate-400 hover:text-red hover:bg-slate-800/30"
+                    }`}
+                  >
+                    Hunt Products
+                                      </Link>
+                </div>
+              )}
+            </div>
+               <div className="flex flex-col">
+              <button
+                onClick={() => toggleDropdown("reports")}
+                className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-red transition-colors w-full text-left"
+              >
+                <span className="flex items-center gap-2">📖 Reports</span>
+                <span className={`transform transition-transform duration-200 ${openDropdown === "reports" ? "rotate-180" : ""}`}>
+                  ▼
+                </span>
+              </button>
+
+              {openDropdown === "reports" && (
+                <div className="flex flex-col pl-6 mt-1 space-y-1 border-l border-slate-800 ml-4">
+                  <Link
+                    href="/admin/reports"
+                    className={`px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      pathname === "/admin/reports" ? "text-blue-400 bg-slate-800/50" : "text-slate-400 hover:text-red hover:bg-slate-800/30"
+                    }`}
+                  >
+                    All in reports
+                                      </Link>
+                </div>
+              )}
+            </div>
+
           </nav>
         </div>
 

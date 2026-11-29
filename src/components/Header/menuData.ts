@@ -76,6 +76,12 @@ export const menuData: Menu[] = [
         newTab: false,
         path: "/wishlist",
       },
+            {
+        id: 74,
+        title: "Hunt List",
+        newTab: false,
+        path: "/wishlist/list",
+      },
     ],
   },
 ];

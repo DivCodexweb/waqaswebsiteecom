@@ -140,6 +140,27 @@ export const orders = sqliteTable("orders", {
   status: text("status").notNull().default("pending"),
   createdAt: text("created_at").notNull(),
 });
+export const hunttome = sqliteTable("hunttome", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  productName: text("product_name").notNull(),      // Naya add kiya
+  userId: text("user_id").notNull(),                  // Har user ki apni ID
+  description: text("description"),                  // Naya add kiya
+  name: text("first_name").notNull(),                // Customer Name
+  companyName: text("company_name"),
+  country: text("country").notNull().default("Pakistan"),
+  address: text("address").notNull(),
+  addressTwo: text("address_two"),
+  town: text("town").notNull().default("N/A"),
+  phone: text("phone").notNull(),                    // Customer Number
+  whatsapp: text("whatsapp").notNull(),              // Naya add kiya (WhatsApp Number)
+  email: text("email").notNull().default("no-email@example.com"),
+  notes: text("notes"),
+  quantity: integer("quantity").notNull().default(1),
+  image: text("image"),                              // Image path save karne ke liye
+  status: text("status").notNull().default("pending"),
+  createdAt: text("created_at").notNull(),
+});
+
 
 // Updated Order Items Table (Attributes aur Image ke sath)
 export const orderItems = sqliteTable("order_items", {

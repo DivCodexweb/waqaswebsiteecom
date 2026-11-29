@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db'; // Aap ki db config file ka path
-import { products } from '@/db/schema'; // Aap ki schema file ka path
-import { eq } from 'drizzle-orm';
+import { ne, eq, sql } from "drizzle-orm";
+import { products, orderItems, orders } from "@/db/schema";
 
-// GET: Sab products fetch karne ke liye
 export async function GET() {
   try {
     const allProducts = await db.select().from(products);
