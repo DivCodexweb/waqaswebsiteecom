@@ -52,7 +52,7 @@ const AboutUsPage = () => {
             <p className="text-white font-medium text-lg">Crafted for Excellence & Durability</p>
           </div>
           <Image
-            src="/images/product/product-01.png" 
+            src="/images/placeholder.jpg" 
             alt="GetToHunt Mission"
             fill
             className="object-cover transition-transform duration-500 hover:scale-105"
