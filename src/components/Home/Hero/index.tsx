@@ -2,22 +2,30 @@ import React from "react";
 import HeroCarousel from "./HeroCarousel";
 import HeroFeature from "./HeroFeature";
 import Image from "next/image";
-import { db } from "@/db"; 
-import { sliders, images } from "@/db/schema"; 
-import { or, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { sliders, images } from "@/db/schema";
+import { or, eq, desc } from "drizzle-orm";
+import { unstable_noStore as noStore } from "next/cache";
 
 const Hero = async () => {
-  // 1. Sliders table se data fetch karein carousel ke liye
-  const sliderItems = await db.select().from(sliders);
+  // Next.js static caching disable karein taake har dafa fresh DB data aye
+  noStore();
 
-  // 2. Images table se hero1 aur hero2 fetch karein right side banners ke liye
+  // 1. Sliders table se latest data fetch karein
+  const sliderItems = await db
+    .select()
+    .from(sliders)
+    .orderBy(desc(sliders.id));
+
+  // 2. Images table se latest hero1 aur hero2 fetch karein
   const heroImagesData = await db
     .select()
     .from(images)
-    .where(or(eq(images.locationid, 'hero1'), eq(images.locationid, 'hero2')));
+    .where(or(eq(images.locationid, "hero1"), eq(images.locationid, "hero2")))
+    .orderBy(desc(images.id));
 
-  const hero1 = heroImagesData.find((item) => item.locationid === 'hero1');
-  const hero2 = heroImagesData.find((item) => item.locationid === 'hero2');
+  const hero1 = heroImagesData.find((item) => item.locationid === "hero1");
+  const hero2 = heroImagesData.find((item) => item.locationid === "hero2");
 
   return (
     <section className="overflow-hidden pb-10 lg:pb-12.5 xl:pb-15 pt-57.5 sm:pt-45 lg:pt-30 xl:pt-51.5 bg-[#E5EAF4]">
@@ -27,7 +35,6 @@ const Hero = async () => {
           {/* Main Slider Section */}
           <div className="xl:max-w-[757px] w-full">
             <div className="relative z-1 rounded-[10px] bg-white overflow-hidden">
-              {/* <!-- bg shapes --> */}
               <Image
                 src="/images/hero/hero-bg.png"
                 alt="hero bg shapes"
@@ -40,7 +47,7 @@ const Hero = async () => {
             </div>
           </div>
 
-          {/* Right Side Banners (Hero1 & Hero2) - Responsive Mobile & Desktop View */}
+          {/* Right Side Banners (Hero1 & Hero2) */}
           <div className="xl:max-w-[393px] w-full">
             <div className="flex flex-col sm:flex-row xl:flex-col gap-5">
               
@@ -51,6 +58,7 @@ const Hero = async () => {
                     src={hero1?.img || "/images/hero/hero-02.png"}
                     alt="hero banner 1"
                     fill
+                    unoptimized
                     className="object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </a>
@@ -63,6 +71,7 @@ const Hero = async () => {
                     src={hero2?.img || "/images/hero/hero-01.png"}
                     alt="hero banner 2"
                     fill
+                    unoptimized
                     className="object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </a>
@@ -73,7 +82,7 @@ const Hero = async () => {
         </div>
       </div>
 
-      {/* <!-- Hero features --> */}
+      {/* Hero features */}
       <HeroFeature />
     </section>
   );
