@@ -39,7 +39,7 @@ const Hero = async () => {
                 src="/images/hero/hero-bg.png"
                 alt="hero bg shapes"
                 className="absolute right-0 bottom-0 -z-1"
-                width={534}
+                width={757}
                 height={520}
               />
 
