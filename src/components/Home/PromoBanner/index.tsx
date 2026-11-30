@@ -32,7 +32,7 @@ const PromoBanner = async () => {
   className="block relative w-full h-[280px] sm:h-[420px] lg:h-[500px]"
 >
             <Image
-              src={promotionbanner?.img || "/images/promo/promo-01.png"}
+              src={promotionbanner?.img || "/images/placeholder.jpg"}
               alt="promotion banner big"
               fill
               className="object-cover hover:scale-105 transition-transform duration-300"
@@ -50,7 +50,7 @@ const PromoBanner = async () => {
               className="block relative w-full h-[180px] sm:h-[240px] lg:h-[280px]"
             >
               <Image
-                src={pro1?.img || "/images/promo/promo-02.png"}
+                src={pro1?.img || "/images/placeholder.jpg"}
                 alt="promo banner 1"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-300"
@@ -65,7 +65,7 @@ const PromoBanner = async () => {
               className="block relative w-full h-[180px] sm:h-[240px] lg:h-[280px]"
             >
               <Image
-                src={pro2?.img || "/images/promo/promo-03.png"}
+                src={pro2?.img || "/images/placeholder.jpg"}
                 alt="promo banner 2"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-300"

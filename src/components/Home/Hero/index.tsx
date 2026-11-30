@@ -55,7 +55,7 @@ const Hero = async () => {
               <div className="w-full relative rounded-[10px] overflow-hidden bg-white shadow-sm">
                 <a href={hero1?.link || "#"} className="block relative w-full h-[160px] sm:h-[190px] xl:h-[210px]">
                   <Image
-                    src={hero1?.img || "/images/hero/hero-02.png"}
+                    src={hero1?.img || "/images/placeholder.jpg"}
                     alt="hero banner 1"
                     fill
                     unoptimized
@@ -68,7 +68,7 @@ const Hero = async () => {
               <div className="w-full relative rounded-[10px] overflow-hidden bg-white shadow-sm">
                 <a href={hero2?.link || "#"} className="block relative w-full h-[160px] sm:h-[190px] xl:h-[210px]">
                   <Image
-                    src={hero2?.img || "/images/hero/hero-01.png"}
+                    src={hero2?.img || "/images/placeholder.jpg"}
                     alt="hero banner 2"
                     fill
                     unoptimized
